@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('勤怠履歴')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>勤怠履歴</h1>
+  <div class="row mb">
+    <a class="btn secondary" th:href="@{/attendance(month=${prev})}">&lt; 前月</a>
+    <strong th:text="${month}">2026-01</strong>
+    <a class="btn secondary" th:href="@{/attendance(month=${next})}">翌月 &gt;</a>
+  </div>
+  <table>
+    <thead><tr><th>日付</th><th>出勤</th><th>退勤</th><th>勤務時間</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${rows}">
+        <td th:text="${r.date}"></td><td th:text="${r.clockIn}"></td>
+        <td th:text="${r.clockOut}"></td><td th:text="${r.worked}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(rows)}"><td colspan="4">記録がありません</td></tr>
+    </tbody>
+  </table>
+  <p>出勤日数: <strong th:text="${days}">0</strong>日 / 合計勤務時間: <strong th:text="${total}">0:00</strong></p>
+</main>
+</body>
+</html>

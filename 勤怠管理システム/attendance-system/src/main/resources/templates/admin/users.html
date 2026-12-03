@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ユーザー管理')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>ユーザー管理</h1>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <div class="card" th:if="${tempPassword != null}">
+    <p>ログインID <strong th:text="${tempLoginId}"></strong> の仮パスワード(この画面を閉じると再表示できません):</p>
+    <p><span class="temp" th:text="${tempPassword}"></span></p>
+  </div>
+  <p><a class="btn" th:href="@{/admin/users/new}">ユーザーを登録</a></p>
+  <table>
+    <thead><tr><th>ログインID</th><th>表示名</th><th>部署</th><th>権限</th><th>状態</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr th:each="u : ${users}">
+        <td th:text="${u.loginId}"></td><td th:text="${u.displayName}"></td>
+        <td th:text="${u.department.name}"></td><td th:text="${u.role}"></td>
+        <td th:text="${u.deletedAt != null} ? '削除済み' : (${u.lockedUntil != null and u.lockedUntil.isAfter(T(java.time.OffsetDateTime).now())} ? 'ロック中' : '有効')"></td>
+        <td th:if="${u.deletedAt == null}">
+          <a class="btn secondary" th:href="@{/admin/users/{id}/edit(id=${u.id})}">編集</a>
+          <form th:action="@{/admin/users/{id}/reset-password(id=${u.id})}" method="post" class="inline"
+                data-confirm="パスワードを再発行しますか?"><button type="submit" class="secondary">PW再発行</button></form>
+          <form th:action="@{/admin/users/{id}/unlock(id=${u.id})}" method="post" class="inline"><button type="submit" class="secondary">ロック解除</button></form>
+          <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post" class="inline"
+                data-confirm="このユーザーを削除しますか?"><button type="submit" class="danger">削除</button></form>
+        </td>
+        <td th:if="${u.deletedAt != null}"></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ログイン')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>ログイン</h1>
+  <div class="card">
+    <div class="err" th:if="${param.error != null and param.error[0] == 'locked'}">アカウントがロックされています。しばらくしてから再度お試しください。</div>
+    <div class="err" th:if="${param.error != null and param.error[0] != 'locked'}">ログインIDまたはパスワードが正しくありません。</div>
+    <div class="msg" th:if="${param.logout != null}">ログアウトしました。</div>
+    <div class="msg" th:if="${param.pwchanged != null}">パスワードを変更しました。新しいパスワードでログインしてください。</div>
+    <form th:action="@{/login}" method="post">
+      <label for="username">ログインID</label>
+      <input type="text" id="username" name="username" autocomplete="username webauthn" required autofocus>
+      <label for="password">パスワード</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <p><button type="submit">ログイン</button></p>
+    </form>
+    <hr>
+    <p class="muted">パスキーを登録済みの場合:</p>
+    <button type="button" id="passkey-signin" class="secondary">パスキーでログイン</button>
+  </div>
+</main>
+<script th:src="@{/login/webauthn.js}"></script>
+<script th:src="@{/js/passkey.js}"></script>
+</body>
+</html>

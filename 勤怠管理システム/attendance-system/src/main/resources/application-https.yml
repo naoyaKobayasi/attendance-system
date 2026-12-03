@@ -1,0 +1,12 @@
+# 使い方: --spring.profiles.active=https  (scripts/gen-keystore.sh で keystore.p12 を作成)
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: file:./keystore.p12
+    key-store-type: PKCS12
+    key-store-password: ${KEYSTORE_PASSWORD:changeit}
+    key-alias: attendance
+app:
+  passkey:
+    origin: ${PASSKEY_ORIGIN:https://localhost:8443}

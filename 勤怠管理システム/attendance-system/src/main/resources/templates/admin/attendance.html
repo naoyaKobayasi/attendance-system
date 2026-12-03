@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('勤怠修正')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>勤怠修正(管理者)</h1>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <p class="muted">指定した日の記録がなければ新規作成、あれば上書きします。退勤を空にすると未退勤になります。</p>
+  <div class="card">
+    <form th:action="@{/admin/attendance}" th:object="${correctionForm}" method="post">
+      <div th:replace="~{fragments/layout :: formerrors(${correctionForm})}"></div>
+      <label for="userId">ユーザー</label>
+      <select id="userId" th:field="*{userId}">
+        <option value="">選択してください</option>
+        <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.loginId + ' / ' + u.displayName}"></option>
+      </select>
+      <p class="field-err" th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}"></p>
+      <label for="workDate">日付</label>
+      <input type="date" id="workDate" th:field="*{workDate}">
+      <p class="field-err" th:if="${#fields.hasErrors('workDate')}" th:errors="*{workDate}"></p>
+      <label for="clockIn">出勤時刻</label>
+      <input type="time" id="clockIn" th:field="*{clockIn}">
+      <p class="field-err" th:if="${#fields.hasErrors('clockIn')}" th:errors="*{clockIn}"></p>
+      <label for="clockOut">退勤時刻(任意)</label>
+      <input type="time" id="clockOut" th:field="*{clockOut}">
+      <p class="field-err" th:if="${#fields.hasErrors('clockOut')}" th:errors="*{clockOut}"></p>
+      <p><button type="submit">保存</button></p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

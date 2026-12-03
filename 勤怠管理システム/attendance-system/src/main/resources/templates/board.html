@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('掲示板')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>部署掲示板</h1>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <div class="card">
+    <form th:action="@{/board}" th:object="${boardForm}" method="post">
+      <label for="body">投稿内容(500文字以内)</label>
+      <textarea id="body" th:field="*{body}" maxlength="500"></textarea>
+      <p class="field-err" th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></p>
+      <p><button type="submit">投稿</button></p>
+    </form>
+  </div>
+  <div class="card" th:each="p : ${rows}">
+    <div class="muted"><strong th:text="${p.author}"></strong> ・ <span th:text="${p.createdAt}"></span></div>
+    <p class="pre" th:text="${p.body}"></p>
+    <form th:if="${p.deletable}" th:action="@{/board/{id}/delete(id=${p.id})}" method="post" class="inline"
+          data-confirm="この投稿を削除しますか?">
+      <button type="submit" class="danger">削除</button>
+    </form>
+  </div>
+  <p th:if="${#lists.isEmpty(rows)}" class="muted">投稿はまだありません</p>
+</main>
+</body>
+</html>

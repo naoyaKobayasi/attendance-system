@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('月次集計')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>月次集計(管理者)</h1>
+  <form th:action="@{/admin/aggregation}" method="get" class="row mb">
+    <input type="month" name="month" th:value="${month}">
+    <select name="departmentId">
+      <option value="">全部署</option>
+      <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"
+              th:selected="${departmentId != null and departmentId == d.id}"></option>
+    </select>
+    <button type="submit">表示</button>
+  </form>
+  <table>
+    <thead><tr><th>ログインID</th><th>氏名</th><th>部署</th><th>出勤日数</th><th>合計勤務時間</th><th>平均/日</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${rows}">
+        <td th:text="${r.loginId}"></td><td th:text="${r.name}"></td><td th:text="${r.department}"></td>
+        <td th:text="${r.days}"></td><td th:text="${r.total}"></td><td th:text="${r.average}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(rows)}"><td colspan="6">データがありません</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

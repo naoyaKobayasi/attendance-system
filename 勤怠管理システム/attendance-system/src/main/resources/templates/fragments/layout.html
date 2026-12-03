@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
+  <title th:text="${title} + ' - 勤怠管理システム'">勤怠管理システム</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script th:src="@{/js/common.js}" defer></script>
+</head>
+<body>
+<header class="site" th:fragment="header">
+  <strong><a th:href="@{/}">勤怠管理システム</a></strong>
+  <nav sec:authorize="isAuthenticated()">
+    <a th:href="@{/}">ホーム</a>
+    <a th:href="@{/attendance}">勤怠履歴</a>
+    <a th:href="@{/department}">部署状況</a>
+    <a th:href="@{/board}">掲示板</a>
+    <a th:href="@{/profile}">連絡先</a>
+    <a th:href="@{/passkey}">パスキー</a>
+    <a th:href="@{/password}">パスワード</a>
+    <span sec:authorize="hasRole('ADMIN')">
+      | <a th:href="@{/admin/users}">ユーザー管理</a>
+      <a th:href="@{/admin/attendance}">勤怠修正</a>
+      <a th:href="@{/admin/aggregation}">集計</a>
+    </span>
+  </nav>
+  <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="inline">
+    <span sec:authentication="principal.displayName">user</span>
+    <button type="submit" class="secondary">ログアウト</button>
+  </form>
+</header>
+<div th:fragment="messages">
+  <div class="msg" th:if="${message != null}" th:text="${message}"></div>
+  <div class="err" th:if="${error != null}" th:text="${error}"></div>
+</div>
+<div th:fragment="formerrors(form)">
+  <div class="err" th:if="${#fields.hasGlobalErrors()}">
+    <div th:each="e : ${#fields.globalErrors()}" th:text="${e}"></div>
+  </div>
+</div>
+</body>
+</html>

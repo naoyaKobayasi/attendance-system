@@ -1,0 +1,36 @@
+:root { --c:#1f5fbf; --bg:#f4f6f9; --bd:#d5dae1; --ng:#b3261e; --ok:#1b6e3a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif; background:var(--bg); color:#222; }
+header.site { background:var(--c); color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:1rem; padding:.6rem 1rem; }
+header.site a { color:#fff; text-decoration:none; }
+header.site nav { display:flex; flex-wrap:wrap; gap:.9rem; flex:1; }
+header.site form { margin:0; }
+main { max-width:960px; margin:1.5rem auto; padding:0 1rem; }
+h1 { font-size:1.4rem; margin-top:0; }
+.card { background:#fff; border:1px solid var(--bd); border-radius:8px; padding:1rem 1.25rem; margin-bottom:1rem; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th,td { border:1px solid var(--bd); padding:.45rem .6rem; text-align:left; }
+th { background:#eef1f6; }
+label { display:block; margin:.7rem 0 .2rem; font-weight:bold; }
+input[type=text],input[type=password],input[type=email],input[type=date],input[type=time],input[type=month],select,textarea {
+  width:100%; max-width:420px; padding:.45rem; border:1px solid #9aa3b0; border-radius:4px; font:inherit; }
+textarea { max-width:100%; min-height:5rem; }
+button,.btn { background:var(--c); color:#fff; border:0; border-radius:4px; padding:.5rem 1rem; font:inherit; cursor:pointer; text-decoration:none; display:inline-block; }
+button.secondary,.btn.secondary { background:#fff; color:var(--c); border:1px solid var(--c); }
+button.danger { background:var(--ng); }
+button:disabled { background:#aab; cursor:not-allowed; }
+.msg { padding:.6rem 1rem; border-radius:6px; margin-bottom:1rem; background:#e6f4ea; color:var(--ok); border:1px solid #b7dfc3; }
+.err { padding:.6rem 1rem; border-radius:6px; margin-bottom:1rem; background:#fdecea; color:var(--ng); border:1px solid #f4b7b3; }
+.field-err { color:var(--ng); font-size:.9rem; margin:.15rem 0 0; }
+.temp { font-family:monospace; font-size:1.2rem; background:#fffbe6; padding:.2rem .5rem; border:1px dashed #c9a800; }
+.big { font-size:2.2rem; margin:.3rem 0; }
+.row { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; }
+.inline { display:inline; margin:0; }
+.muted { color:#667; }
+.status-working { color:var(--ok); font-weight:bold; }
+.status-done { color:#667; }
+.status-none { color:var(--ng); }
+@media (max-width:600px){ th,td{font-size:.85rem; padding:.3rem;} }
+.mb { margin-bottom:1rem; }
+.pre { white-space:pre-wrap; }
+.hidden { display:none; }

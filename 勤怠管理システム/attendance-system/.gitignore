@@ -1,0 +1,7 @@
+target/
+logs/
+keystore.p12
+.env
+.idea/
+.vscode/
+*.log

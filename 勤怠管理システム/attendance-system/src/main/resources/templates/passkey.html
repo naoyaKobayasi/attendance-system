@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('パスキー')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>パスキー管理</h1>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <div class="card">
+    <h2>パスキーを登録</h2>
+    <p class="muted">HTTPS または localhost でのみ利用できます。</p>
+    <label for="label">ラベル(例: 私のPC)</label>
+    <input type="text" id="label" maxlength="100">
+    <p><button type="button" id="register">パスキーを登録</button></p>
+    <div id="success" class="msg hidden">登録しました。ページを再読み込みしてください。</div>
+    <div id="error" class="err hidden"></div>
+  </div>
+  <h2>登録済みパスキー</h2>
+  <table>
+    <thead><tr><th>ラベル</th><th>登録日時</th><th>最終利用</th><th></th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${rows}">
+        <td th:text="${r.label}"></td><td th:text="${r.created}"></td><td th:text="${r.lastUsed}"></td>
+        <td>
+          <form th:action="@{/passkey/delete}" method="post" class="inline" data-confirm="このパスキーを削除しますか?">
+            <input type="hidden" name="id" th:value="${r.id}">
+            <button type="submit" class="danger">削除</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(rows)}"><td colspan="4">登録されていません</td></tr>
+    </tbody>
+  </table>
+</main>
+<script th:src="@{/login/webauthn.js}"></script>
+<script th:src="@{/js/passkey.js}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ユーザー登録・編集')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1 th:text="${create} ? 'ユーザー登録' : 'ユーザー編集'">ユーザー登録</h1>
+  <div class="card">
+    <form th:action="${create} ? @{/admin/users} : @{/admin/users/{id}(id=${userId})}" th:object="${userForm}" method="post">
+      <div th:replace="~{fragments/layout :: formerrors(${userForm})}"></div>
+      <label for="loginId">ログインID</label>
+      <input type="text" id="loginId" th:field="*{loginId}" th:readonly="${!create}" maxlength="20">
+      <p class="field-err" th:if="${create and #fields.hasErrors('loginId')}" th:errors="*{loginId}"></p>
+      <label for="displayName">表示名</label>
+      <input type="text" id="displayName" th:field="*{displayName}" maxlength="30">
+      <p class="field-err" th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}"></p>
+      <label for="departmentId">部署</label>
+      <select id="departmentId" th:field="*{departmentId}">
+        <option value="">選択してください</option>
+        <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+      </select>
+      <p class="field-err" th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}"></p>
+      <label for="role">権限</label>
+      <select id="role" th:field="*{role}">
+        <option value="USER">USER(一般)</option>
+        <option value="ADMIN">ADMIN(管理者)</option>
+      </select>
+      <p class="field-err" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></p>
+      <p class="row"><button type="submit">保存</button>
+        <a class="btn secondary" th:href="@{/admin/users}">戻る</a></p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

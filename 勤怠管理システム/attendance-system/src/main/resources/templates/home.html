@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('ホーム')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>ホーム</h1>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <div class="card">
+    <p class="big" th:text="${today}">2026年1月1日</p>
+    <p>出勤: <strong th:text="${clockIn != '' ? clockIn : '--:--'}">--:--</strong>
+       &nbsp; 退勤: <strong th:text="${clockOut != '' ? clockOut : '--:--'}">--:--</strong></p>
+    <div class="row">
+      <form th:action="@{/clock-in}" method="post" class="inline">
+        <button type="submit" th:disabled="${!canClockIn}">出勤</button>
+      </form>
+      <form th:action="@{/clock-out}" method="post" class="inline">
+        <button type="submit" th:disabled="${!canClockOut}">退勤</button>
+      </form>
+    </div>
+  </div>
+</main>
+</body>
+</html>

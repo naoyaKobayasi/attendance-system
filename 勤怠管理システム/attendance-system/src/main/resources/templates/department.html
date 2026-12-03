@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('部署状況')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>部署メンバーの状況・連絡先</h1>
+  <table>
+    <thead><tr><th>氏名</th><th>状況</th><th>出勤</th><th>勤務場所</th><th>電話</th><th>メール</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${rows}">
+        <td th:text="${r.name}"></td>
+        <td th:text="${r.status}"
+            th:class="${r.status == '出勤中'} ? 'status-working' : (${r.status == '退勤済'} ? 'status-done' : 'status-none')"></td>
+        <td th:text="${r.clockIn}"></td><td th:text="${r.workLocation}"></td>
+        <td th:text="${r.phone}"></td><td th:text="${r.email}"></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

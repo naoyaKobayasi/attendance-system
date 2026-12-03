@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('エラー')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>エラー</h1>
+  <div class="card">
+    <p th:if="${status != null}">ステータス: <span th:text="${status}">500</span></p>
+    <p th:text="${message != null} ? ${message} : 'エラーが発生しました。'">エラーが発生しました。</p>
+    <p><a class="btn" th:href="@{/}">ホームへ戻る</a></p>
+  </div>
+</main>
+</body>
+</html>
